@@ -1,0 +1,12 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Redirect SPA: mencegah 404 saat halaman React di-refresh
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

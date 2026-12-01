@@ -1,0 +1,41 @@
+:root {
+  --edu-blue: #1557b0;
+  --edu-blue-dark: #0d3f85;
+}
+
+body {
+  background: #fff;
+}
+
+.app-navbar,
+.hero {
+  background: var(--edu-blue);
+  color: #fff;
+}
+
+.hero-text {
+  max-width: 640px;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--edu-blue);
+  --bs-btn-border-color: var(--edu-blue);
+  --bs-btn-hover-bg: var(--edu-blue-dark);
+  --bs-btn-hover-border-color: var(--edu-blue-dark);
+  --bs-btn-active-bg: var(--edu-blue-dark);
+  --bs-btn-disabled-bg: var(--edu-blue);
+  --bs-btn-disabled-border-color: var(--edu-blue);
+}
+
+.feature-card {
+  border-top: 4px solid var(--edu-blue);
+}
+
+.feature-icon {
+  font-size: 2rem;
+  color: var(--edu-blue);
+}
+
+.narrow {
+  max-width: 640px;
+}

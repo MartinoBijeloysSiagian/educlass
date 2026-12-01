@@ -17,6 +17,7 @@ export default function AppLayout() {
 
   const menu = [
     { to: homePathFor(profile.role), icon: 'bi-speedometer2', label: 'Dashboard' },
+    { to: '/kelas', icon: 'bi-journal-bookmark', label: 'Kelas' },
     { to: '/profil', icon: 'bi-person-circle', label: 'Profil' },
   ]
 

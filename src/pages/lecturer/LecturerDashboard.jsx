@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { EmptyState, ErrorState, LoadingState, Panel, StatCard } from '../../components/DashboardParts.jsx'
 import { useAuth } from '../../context/AuthContext.jsx'
 import { useAsync } from '../../hooks/useAsync.js'
@@ -73,7 +74,7 @@ export default function LecturerDashboard() {
               <Panel title="Rekap nilai per kelas" icon="bi-bar-chart">
                 {data.recap.length === 0 ? (
                   <EmptyState icon="bi-bar-chart">
-                    Belum ada kelas. Fitur membuat kelas tersedia di Tahap 7.
+                    Belum ada kelas. <Link to="/kelas">Buat kelas pertama Anda</Link>.
                   </EmptyState>
                 ) : (
                   <div className="table-responsive">

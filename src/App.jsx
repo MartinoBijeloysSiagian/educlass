@@ -7,6 +7,8 @@ import LoginPage from './pages/auth/LoginPage.jsx'
 import RegisterPage from './pages/auth/RegisterPage.jsx'
 import LecturerDashboard from './pages/lecturer/LecturerDashboard.jsx'
 import StudentDashboard from './pages/student/StudentDashboard.jsx'
+import ClassDetailPage from './pages/shared/ClassDetailPage.jsx'
+import ClassesPage from './pages/shared/ClassesPage.jsx'
 import ConnectionPage from './pages/shared/ConnectionPage.jsx'
 import LandingPage from './pages/shared/LandingPage.jsx'
 import NotFoundPage from './pages/shared/NotFoundPage.jsx'
@@ -32,6 +34,8 @@ export default function App() {
           <Route element={<AppLayout />}>
             <Route path="/dashboard" element={<DashboardRedirect />} />
             <Route path="/profil" element={<ProfilePage />} />
+            <Route path="/kelas" element={<ClassesPage />} />
+            <Route path="/kelas/:classId" element={<ClassDetailPage />} />
             <Route element={<RequireRole role="dosen" />}>
               <Route path="/dosen" element={<LecturerDashboard />} />
             </Route>

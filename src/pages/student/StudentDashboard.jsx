@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { EmptyState, ErrorState, LoadingState, Panel, StatCard } from '../../components/DashboardParts.jsx'
 import { useAuth } from '../../context/AuthContext.jsx'
 import { useAsync } from '../../hooks/useAsync.js'
@@ -153,7 +154,7 @@ export default function StudentDashboard() {
               <Panel title="Progres per kelas" icon="bi-graph-up-arrow">
                 {data.classProgress.length === 0 ? (
                   <EmptyState icon="bi-journal">
-                    Anda belum mengikuti kelas. Bergabung dengan kode kelas tersedia di Tahap 7.
+                    Anda belum mengikuti kelas. <Link to="/kelas">Gabung dengan kode kelas</Link>.
                   </EmptyState>
                 ) : (
                   <ul className="list-unstyled mb-0">

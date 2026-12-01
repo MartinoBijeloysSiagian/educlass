@@ -1,0 +1,43 @@
+/* ---------- Kelas dan pertemuan (Tahap 7) ---------- */
+.class-card {
+  border-top: 4px solid var(--edu-blue);
+  transition: box-shadow 0.15s ease;
+}
+
+.class-card:hover {
+  box-shadow: 0 0.35rem 1rem rgba(21, 87, 176, 0.15);
+}
+
+.class-card-title {
+  overflow-wrap: anywhere;
+}
+
+.join-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--edu-blue);
+}
+
+.join-code-box {
+  background: var(--edu-blue-soft);
+  border-radius: 0.5rem;
+}
+
+.meeting-number {
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--edu-blue);
+  color: #fff;
+  font-weight: 700;
+}
+
+.pre-line {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}

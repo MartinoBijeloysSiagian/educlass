@@ -15,5 +15,5 @@
 
 update public.profiles
    set role = 'dosen'
- where id = (select id from auth.users where lower(email) = lower('GANTI_DENGAN_EMAIL_DOSEN@contoh.com'))
+ where id = (select id from auth.users where lower(email) = lower('tinosiagian24@gmail.com'))
 returning id, email, full_name, role;

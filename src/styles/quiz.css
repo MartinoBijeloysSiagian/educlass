@@ -1,0 +1,72 @@
+/* ---------- Kuis online (Tahap 10) ---------- */
+.quiz-bar {
+  position: sticky;
+  top: 4rem; /* di bawah navbar atas aplikasi */
+  z-index: 5;
+}
+
+.quiz-timer {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 1.25rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--edu-blue-soft);
+  color: var(--edu-blue);
+}
+
+.quiz-timer.is-urgent {
+  background: #fde8e8;
+  color: #b42318;
+}
+
+.quiz-option {
+  display: flex;
+  align-items: flex-start;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.quiz-option:hover {
+  background: #f8f9fb;
+}
+
+.quiz-option.is-selected {
+  border-color: var(--edu-blue);
+  background: var(--edu-blue-soft);
+}
+
+.quiz-option .form-check-input {
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+
+.quiz-answer-row {
+  display: flex;
+  align-items: flex-start;
+  padding: 0.25rem 0;
+  color: #495057;
+}
+
+.quiz-answer-row.is-correct {
+  color: #146c43;
+  font-weight: 600;
+}
+
+.quiz-review {
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #dee2e6;
+  border-radius: 0.25rem;
+  background: #f8f9fb;
+}
+
+.quiz-review.is-correct {
+  border-left-color: #198754;
+}
+
+.quiz-review.is-wrong {
+  border-left-color: #dc3545;
+}

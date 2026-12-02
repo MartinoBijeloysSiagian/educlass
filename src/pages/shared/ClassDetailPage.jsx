@@ -1,6 +1,8 @@
 import { useCallback, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import ClassFormModal from '../../components/ClassFormModal.jsx'
+import ClassAssignments from '../../components/ClassAssignments.jsx'
+import ClassQuizzes from '../../components/ClassQuizzes.jsx'
 import ClassMaterials from '../../components/ClassMaterials.jsx'
 import ClassMembers from '../../components/ClassMembers.jsx'
 import ConfirmModal from '../../components/ConfirmModal.jsx'
@@ -153,6 +155,24 @@ function ClassDetail({ classId }) {
             Materi
           </button>
         </li>
+        <li className="nav-item">
+          <button
+            type="button"
+            className={`nav-link ${tab === 'assignments' ? 'active' : ''}`}
+            onClick={() => setTab('assignments')}
+          >
+            Tugas
+          </button>
+        </li>
+        <li className="nav-item">
+          <button
+            type="button"
+            className={`nav-link ${tab === 'quizzes' ? 'active' : ''}`}
+            onClick={() => setTab('quizzes')}
+          >
+            Kuis
+          </button>
+        </li>
         {isLecturer && (
           <li className="nav-item">
             <button
@@ -255,6 +275,10 @@ function ClassDetail({ classId }) {
       )}
 
       {tab === 'materials' && <ClassMaterials classId={cls.id} />}
+
+      {tab === 'assignments' && <ClassAssignments classId={cls.id} />}
+
+      {tab === 'quizzes' && <ClassQuizzes classId={cls.id} />}
 
       {tab === 'members' && isLecturer && <ClassMembers classId={cls.id} joinCode={cls.join_code} />}
 

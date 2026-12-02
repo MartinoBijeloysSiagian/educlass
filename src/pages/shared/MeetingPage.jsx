@@ -1,12 +1,18 @@
 import { useCallback, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import ActivityFormModal from '../../components/ActivityFormModal.jsx'
+import AssignmentFormModal from '../../components/AssignmentFormModal.jsx'
+import AssignmentList from '../../components/AssignmentList.jsx'
 import ConfirmModal from '../../components/ConfirmModal.jsx'
 import { EmptyState, ErrorState, LoadingState } from '../../components/DashboardParts.jsx'
 import MaterialFormModal from '../../components/MaterialFormModal.jsx'
 import MaterialList from '../../components/MaterialList.jsx'
+import QuizFormModal from '../../components/QuizFormModal.jsx'
+import QuizList from '../../components/QuizList.jsx'
 import { useAuth } from '../../context/AuthContext.jsx'
 import { useAsync } from '../../hooks/useAsync.js'
+import { fetchClassAssignments } from '../../services/assignmentService.js'
+import { fetchClassQuizzes } from '../../services/quizService.js'
 import { deleteActivity, fetchMeetingDetail } from '../../services/meetingService.js'
 import { fetchMyProgress, setProgress } from '../../services/materialService.js'
 import { formatDateTime } from '../../utils/format.js'
@@ -25,13 +31,24 @@ function MeetingDetail({ classId, meetingId }) {
     const detail = await fetchMeetingDetail(classId, meetingId)
     if (!detail) return null
     const progress = isLecturer ? null : await fetchMyProgress(userId, classId)
-    return { ...detail, progress }
+    const list = await fetchClassAssignments(classId, userId, isLecturer)
+    const quizList = await fetchClassQuizzes(classId, userId, isLecturer)
+    return {
+      ...detail,
+      progress,
+      assignments: list.items.filter((item) => item.meeting_id === meetingId),
+      memberCount: list.memberCount,
+      quizzes: quizList.items.filter((item) => item.meeting_id === meetingId),
+      quizMemberCount: quizList.memberCount,
+    }
   }, [classId, meetingId, isLecturer, userId])
   const { loading, error, data, reload } = useAsync(task)
 
   const [activityForm, setActivityForm] = useState(null) // null | { item }
   const [activityToDelete, setActivityToDelete] = useState(null)
   const [materialForm, setMaterialForm] = useState(false)
+  const [assignmentForm, setAssignmentForm] = useState(false)
+  const [quizForm, setQuizForm] = useState(false)
   const [notice, setNotice] = useState('')
   const [trackError, setTrackError] = useState('')
 
@@ -48,7 +65,7 @@ function MeetingDetail({ classId, meetingId }) {
     )
   }
 
-  const { meeting, activities, materials, progress } = data
+  const { meeting, activities, materials, progress, assignments, memberCount, quizzes, quizMemberCount } = data
   const meetingOption = [{ id: meeting.id, meeting_number: meeting.meeting_number, title: meeting.title }]
   const nextOrder = activities.reduce((max, item) => Math.max(max, item.sort_order), 0) + 1
 
@@ -244,7 +261,7 @@ function MeetingDetail({ classId, meetingId }) {
         )}
       </section>
 
-      <section aria-labelledby="materials-heading">
+      <section className="mb-4" aria-labelledby="materials-heading">
         <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
           <h2 className="h5 mb-0" id="materials-heading">
             Materi pertemuan
@@ -274,6 +291,56 @@ function MeetingDetail({ classId, meetingId }) {
             progress={doneMaterials}
             onChanged={afterChange}
           />
+        )}
+      </section>
+
+      <section className="mb-4" aria-labelledby="assignments-heading">
+        <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+          <h2 className="h5 mb-0" id="assignments-heading">
+            Tugas pertemuan
+          </h2>
+          {isLecturer && (
+            <button type="button" className="btn btn-primary btn-sm" onClick={() => setAssignmentForm(true)}>
+              <i className="bi bi-plus-lg me-1" />
+              Tambah tugas
+            </button>
+          )}
+        </div>
+        {assignments.length === 0 ? (
+          <div className="card">
+            <div className="card-body">
+              <EmptyState icon="bi-journal-text">
+                {isLecturer ? 'Belum ada tugas. Klik "Tambah tugas" untuk membuatnya.' : 'Belum ada tugas untuk pertemuan ini.'}
+              </EmptyState>
+            </div>
+          </div>
+        ) : (
+          <AssignmentList classId={classId} items={assignments} memberCount={memberCount} isLecturer={isLecturer} />
+        )}
+      </section>
+
+      <section aria-labelledby="quizzes-heading">
+        <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+          <h2 className="h5 mb-0" id="quizzes-heading">
+            Kuis pertemuan
+          </h2>
+          {isLecturer && (
+            <button type="button" className="btn btn-primary btn-sm" onClick={() => setQuizForm(true)}>
+              <i className="bi bi-plus-lg me-1" />
+              Tambah kuis
+            </button>
+          )}
+        </div>
+        {quizzes.length === 0 ? (
+          <div className="card">
+            <div className="card-body">
+              <EmptyState icon="bi-patch-question">
+                {isLecturer ? 'Belum ada kuis. Klik "Tambah kuis" untuk membuatnya.' : 'Belum ada kuis untuk pertemuan ini.'}
+              </EmptyState>
+            </div>
+          </div>
+        ) : (
+          <QuizList classId={classId} items={quizzes} memberCount={quizMemberCount} isLecturer={isLecturer} />
         )}
       </section>
 
@@ -319,6 +386,32 @@ function MeetingDetail({ classId, meetingId }) {
           onSaved={() => {
             setMaterialForm(false)
             setNotice('Materi ditambahkan.')
+            reload()
+          }}
+        />
+      )}
+      {quizForm && (
+        <QuizFormModal
+          classId={classId}
+          meetings={meetingOption}
+          defaultMeetingId={meeting.id}
+          onClose={() => setQuizForm(false)}
+          onSaved={() => {
+            setQuizForm(false)
+            setNotice('Kuis dibuat sebagai draf. Buka kuis dari daftar untuk menyusun soal.')
+            reload()
+          }}
+        />
+      )}
+      {assignmentForm && (
+        <AssignmentFormModal
+          classId={classId}
+          meetings={meetingOption}
+          defaultMeetingId={meeting.id}
+          onClose={() => setAssignmentForm(false)}
+          onSaved={() => {
+            setAssignmentForm(false)
+            setNotice('Tugas ditambahkan.')
             reload()
           }}
         />

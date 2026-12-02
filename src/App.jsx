@@ -10,6 +10,7 @@ import StudentDashboard from './pages/student/StudentDashboard.jsx'
 import ClassDetailPage from './pages/shared/ClassDetailPage.jsx'
 import ClassesPage from './pages/shared/ClassesPage.jsx'
 import ConnectionPage from './pages/shared/ConnectionPage.jsx'
+import MeetingPage from './pages/shared/MeetingPage.jsx'
 import LandingPage from './pages/shared/LandingPage.jsx'
 import NotFoundPage from './pages/shared/NotFoundPage.jsx'
 import ProfilePage from './pages/shared/ProfilePage.jsx'
@@ -36,6 +37,7 @@ export default function App() {
             <Route path="/profil" element={<ProfilePage />} />
             <Route path="/kelas" element={<ClassesPage />} />
             <Route path="/kelas/:classId" element={<ClassDetailPage />} />
+            <Route path="/kelas/:classId/pertemuan/:meetingId" element={<MeetingPage />} />
             <Route element={<RequireRole role="dosen" />}>
               <Route path="/dosen" element={<LecturerDashboard />} />
             </Route>

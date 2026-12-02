@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import ClassFormModal from '../../components/ClassFormModal.jsx'
+import ClassMaterials from '../../components/ClassMaterials.jsx'
 import ClassMembers from '../../components/ClassMembers.jsx'
 import ConfirmModal from '../../components/ConfirmModal.jsx'
 import { EmptyState, ErrorState, LoadingState } from '../../components/DashboardParts.jsx'
@@ -143,6 +144,15 @@ function ClassDetail({ classId }) {
             Pertemuan <span className="badge text-bg-light">{meetings.length}</span>
           </button>
         </li>
+        <li className="nav-item">
+          <button
+            type="button"
+            className={`nav-link ${tab === 'materials' ? 'active' : ''}`}
+            onClick={() => setTab('materials')}
+          >
+            Materi
+          </button>
+        </li>
         {isLecturer && (
           <li className="nav-item">
             <button
@@ -193,7 +203,11 @@ function ClassDetail({ classId }) {
                     </div>
                     <div className="flex-grow-1 min-w-0">
                       <div className="text-secondary small">Pertemuan {meeting.meeting_number}</div>
-                      <h2 className="h6 mb-1 class-card-title">{meeting.title}</h2>
+                      <h2 className="h6 mb-1 class-card-title">
+                        <Link to={`/kelas/${cls.id}/pertemuan/${meeting.id}`} className="text-decoration-none">
+                          {meeting.title}
+                        </Link>
+                      </h2>
                       <div className="small text-secondary mb-2">
                         <i className="bi bi-clock me-1" />
                         {meeting.scheduled_at ? formatDateTime(meeting.scheduled_at) : 'Jadwal belum ditentukan'}
@@ -204,6 +218,13 @@ function ClassDetail({ classId }) {
                           {meeting.learning_objectives}
                         </div>
                       )}
+                      <Link
+                        to={`/kelas/${cls.id}/pertemuan/${meeting.id}`}
+                        className="btn btn-outline-primary btn-sm mt-3"
+                      >
+                        <i className="bi bi-signpost-split me-1" />
+                        Alur dan materi
+                      </Link>
                     </div>
                     {isLecturer && (
                       <div className="d-flex flex-column flex-sm-row gap-1 align-self-start">
@@ -232,6 +253,8 @@ function ClassDetail({ classId }) {
           )}
         </>
       )}
+
+      {tab === 'materials' && <ClassMaterials classId={cls.id} />}
 
       {tab === 'members' && isLecturer && <ClassMembers classId={cls.id} joinCode={cls.join_code} />}
 
